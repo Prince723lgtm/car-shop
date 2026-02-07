@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apex Motors | Luxury & Hypercars India</title>
+    <!-- Tailwind CSS for styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #020617; /* slate-950 */
+        }
+
+        .hero-gradient {
+            background: linear-gradient(to top, #020617 0%, rgba(2, 6, 23, 0.4) 60%, transparent 100%);
+        }
+
+        .animate-pulse-slow {
+            animation: pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: .5; }
+        }
+
+        /* Hide scrollbar when modal is open */
+        .modal-open {
+            overflow: hidden;
+        }
+    </style>
+</head>
+<body class="text-slate-100">
+
+    <!-- NAVIGATION -->
+    <nav class="fixed w-full z-50 bg-slate-950/80 backdrop-blur-md border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+                <i data-lucide="zap" class="text-amber-500 w-8 h-8"></i>
+                <span class="text-2xl font-black tracking-tighter uppercase italic">Apex Motors</span>
+            </div>
+            
+            <div class="hidden md:flex gap-8 text-sm font-medium tracking-widest uppercase">
+                <a href="#inventory" class="hover:text-amber-500 transition">Inventory</a>
+                <a href="#services" class="hover:text-amber-500 transition">Services</a>
+                <a href="#contact" class="hover:text-amber-500 transition">Contact</a>
+            </div>
+
+            <button onclick="openModal('configure')" class="hidden md:block bg-amber-600 hover:bg-amber-500 text-black px-6 py-2 rounded-full font-bold text-xs uppercase transition transform hover:scale-105">
+                Book a Viewing
+            </button>
+
+            <button onclick="toggleMobileMenu()" class="md:hidden">
+                <i data-lucide="menu" id="menu-icon"></i>
+            </button>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-slate-900 border-b border-white/10 p-6 space-y-4">
+            <a href="#inventory" class="block text-lg" onclick="toggleMobileMenu()">Inventory</a>
+            <a href="#services" class="block text-lg" onclick="toggleMobileMenu()">Services</a>
+            <a href="#contact" class="block text-lg" onclick="toggleMobileMenu()">Contact</a>
+            <button onclick="openModal('configure')" class="w-full bg-amber-500 text-black py-3 rounded-lg font-bold">Book Now</button>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="relative h-screen flex items-center justify-center overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <img 
+                src="https://images.unsplash.com/photo-1544636331-e26879cd4d9b?auto=format&fit=crop&q=80&w=1200" 
+                class="w-full h-full object-cover opacity-50 scale-105"
+                alt="Zenith Hyperion Hypercar"
+            />
+            <div class="absolute inset-0 hero-gradient"></div>
+        </div>
+        
+        <div class="relative z-10 text-center px-6 max-w-4xl">
+            <span class="text-amber-500 font-bold tracking-[0.5em] uppercase text-sm mb-4 block animate-pulse-slow">Flagship Hypercar</span>
+            <h1 class="text-6xl md:text-8xl font-black italic tracking-tighter mb-6 uppercase leading-none">The Zenith Hyperion</h1>
+            <p class="text-xl md:text-2xl text-slate-300 mb-8 max-w-2xl mx-auto leading-relaxed">
+                Experience the unprecedented fusion of raw power and aerodynamic art. 1800 HP. Limitless soul.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <button onclick="openModal('configure')" class="bg-amber-600 hover:bg-amber-500 text-black px-10 py-4 rounded-full font-black uppercase text-sm tracking-widest flex items-center justify-center gap-2 transition transform hover:translate-x-1 shadow-xl shadow-amber-900/20 active:scale-95">
+                    Configure Yours <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </button>
+                <button onclick="openModal('video')" class="bg-white/5 hover:bg-white/10 backdrop-blur-md border border-white/20 px-10 py-4 rounded-full font-black uppercase text-sm tracking-widest transition flex items-center justify-center gap-2 active:scale-95">
+                    <i data-lucide="play" class="w-4 h-4 fill-white"></i> Watch Film
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- INVENTORY SECTION -->
+    <section id="inventory" class="py-24 px-6 max-w-7xl mx-auto">
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+            <div>
+                <h2 class="text-4xl font-black uppercase italic tracking-tight mb-2">Our Collection</h2>
+                <p class="text-slate-400">Curated performance starting from ₹ 1.00 Cr.</p>
+            </div>
+            
+            <div class="flex flex-wrap gap-2" id="category-filters">
+                <!-- Filters injected by JS -->
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="car-grid">
+            <!-- Cards injected by JS -->
+        </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services" class="bg-white/5 py-20 px-6">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-12 text-center">
+            <div>
+                <div class="w-16 h-16 bg-amber-500/10 rounded-2xl flex items-center justify-center text-amber-500 mx-auto mb-6">
+                    <i data-lucide="shield-check" class="w-8 h-8"></i>
+                </div>
+                <h3 class="text-xl font-bold uppercase mb-4 italic">Bespoke Warranty</h3>
+                <p class="text-slate-400 leading-relaxed">Exclusive 5-year maintenance programs for every vehicle in our collection.</p>
+            </div>
+            <div>
+                <div class="w-16 h-16 bg-amber-500/10 rounded-2xl flex items-center justify-center text-amber-500 mx-auto mb-6">
+                    <i data-lucide="battery-charging" class="w-8 h-8"></i>
+                </div>
+                <h3 class="text-xl font-bold uppercase mb-4 italic">Charging Concierge</h3>
+                <p class="text-slate-400 leading-relaxed">Home installation of high-speed charging units for all Hybrid & EV models.</p>
+            </div>
+            <div>
+                <div class="w-16 h-16 bg-amber-500/10 rounded-2xl flex items-center justify-center text-amber-500 mx-auto mb-6">
+                    <i data-lucide="fuel" class="w-8 h-8"></i>
+                </div>
+                <h3 class="text-xl font-bold uppercase mb-4 italic">Elite Roadside</h3>
+                <p class="text-slate-400 leading-relaxed">24/7 recovery and technical support across the Indian subcontinent.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer id="contact" class="py-20 px-6 border-t border-white/5">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+            <div class="lg:col-span-1">
+                <div class="flex items-center gap-2 mb-6">
+                    <i data-lucide="zap" class="text-amber-500 w-8 h-8"></i>
+                    <span class="text-2xl font-black tracking-tighter uppercase italic">Apex Motors</span>
+                </div>
+                <p class="text-slate-400 text-sm leading-relaxed mb-6">
+                    Redefining luxury automotive retail in India. Showrooms in Mumbai, Bengaluru, and New Delhi.
+                </p>
+                <div class="flex gap-4">
+                    <button class="p-3 bg-white/5 rounded-full hover:bg-amber-500 hover:text-black transition"><i data-lucide="phone" class="w-5 h-5"></i></button>
+                    <button class="p-3 bg-white/5 rounded-full hover:bg-amber-500 hover:text-black transition"><i data-lucide="map-pin" class="w-5 h-5"></i></button>
+                </div>
+            </div>
+            <div class="hidden lg:block"></div>
+            <div>
+                <h4 class="text-amber-500 font-bold uppercase text-xs tracking-widest mb-6">Quick Links</h4>
+                <ul class="space-y-4 text-sm font-medium text-slate-300">
+                    <li class="hover:text-amber-500 cursor-pointer">Pre-Owned Luxury</li>
+                    <li class="hover:text-amber-500 cursor-pointer">Corporate Enquiries</li>
+                    <li class="hover:text-amber-500 cursor-pointer">Finance & Insurance</li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-amber-500 font-bold uppercase text-xs tracking-widest mb-6">Newsletter</h4>
+                <div class="flex gap-2">
+                    <input type="email" placeholder="Email" class="bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-sm focus:outline-none focus:border-amber-500 w-full">
+                    <button class="bg-amber-600 text-black px-4 py-2 rounded-lg hover:bg-amber-500"><i data-lucide="arrow-right"></i></button>
+                </div>
+            </div>
+        </div>
+        <div class="text-center text-slate-500 text-[10px] uppercase tracking-widest pt-12 border-t border-white/5">
+            © 2024 Apex Motors Private Ltd.
+        </div>
+    </footer>
+
+    <!-- MODAL OVERLAY -->
+    <div id="modal-overlay" class="fixed inset-0 z-[100] hidden flex items-center justify-center p-4 md:p-10">
+        <div class="absolute inset-0 bg-slate-950/90 backdrop-blur-xl" onclick="closeModal()"></div>
+        <div class="relative bg-slate-900 border border-white/10 w-full max-w-4xl rounded-3xl overflow-hidden shadow-2xl" id="modal-content">
+            <!-- Modal Content injected by JS -->
+        </div>
+    </div>
+
+    <script>
+        // --- DATA ---
+        const cars = [
+            { id: 1, name: "Zenith Hyperion", category: "Hypercar", type: "Hybrid-Electric", price: 320000000, image: "https://images.unsplash.com/photo-1544636331-e26879cd4d9b?auto=format&fit=crop&q=80&w=1200", stats: { power: "1800 HP", topSpeed: "420 km/h", acceleration: "1.9s" } },
+            { id: 2, name: "Elysium GT", category: "Hybrid", type: "Plug-in Hybrid", price: 24000000, image: "https://images.unsplash.com/photo-1614162692292-7ac56d7f7f1e?auto=format&fit=crop&q=80&w=1200", stats: { power: "680 HP", topSpeed: "310 km/h", range: "60 km (EV)" } },
+            { id: 3, name: "Voltara S", category: "Hybrid", type: "Self-Charging Hybrid", price: 18500000, image: "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&q=80&w=1200", stats: { power: "540 HP", topSpeed: "280 km/h", economy: "18 km/l" } },
+            { id: 4, name: "Imperator V12", category: "Petrol", type: "Luxury Sedan", price: 45000000, image: "https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&q=80&w=1200", stats: { power: "720 HP", engine: "6.75L V12", feature: "Starlight Roof" } },
+            { id: 5, name: "Nomad X-Black", category: "Diesel", type: "Luxury SUV", price: 12500000, image: "https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&q=80&w=1200", stats: { torque: "850 Nm", engine: "4.0L V8", drive: "4WD" } }
+        ];
+
+        let currentCategory = 'All';
+
+        // --- UTILS ---
+        function formatPrice(price) {
+            return `₹ ${(price / 10000000).toFixed(2)} Cr`;
+        }
+
+        // --- UI FUNCTIONS ---
+        function renderFilters() {
+            const categories = ['All', 'Hypercar', 'Hybrid', 'Petrol', 'Diesel'];
+            const container = document.getElementById('category-filters');
+            container.innerHTML = categories.map(cat => `
+                <button onclick="setCategory('${cat}')" class="px-6 py-2 rounded-full text-xs font-bold uppercase tracking-widest transition ${currentCategory === cat ? 'bg-amber-500 text-black' : 'bg-white/5 hover:bg-white/10 text-slate-400'}">
+                    ${cat}
+                </button>
+            `).join('');
+        }
+
+        function renderCars() {
+            const container = document.getElementById('car-grid');
+            const filtered = currentCategory === 'All' ? cars : cars.filter(c => c.category === currentCategory);
+            
+            container.innerHTML = filtered.map(car => `
+                <div class="group bg-white/5 border border-white/10 rounded-3xl overflow-hidden hover:border-amber-500/50 transition-all duration-500">
+                    <div class="relative h-64 overflow-hidden">
+                        <img src="${car.image}" alt="${car.name}" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
+                        <div class="absolute top-4 left-4">
+                            <span class="bg-black/80 backdrop-blur-md text-amber-500 px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest border border-amber-500/30">
+                                ${car.category}
+                            </span>
+                        </div>
+                    </div>
+                    <div class="p-8">
+                        <div class="flex justify-between items-start mb-4">
+                            <div>
+                                <h3 class="text-2xl font-bold uppercase tracking-tight italic">${car.name}</h3>
+                                <p class="text-slate-500 text-sm">${car.type}</p>
+                            </div>
+                            <div class="text-right">
+                                <p class="text-amber-500 font-black text-lg">${formatPrice(car.price)}</p>
+                                <p class="text-[10px] text-slate-500 uppercase">Ex-Showroom</p>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-3 gap-4 mb-6 border-y border-white/5 py-4">
+                            ${Object.entries(car.stats).map(([k, v]) => `
+                                <div>
+                                    <p class="text-[10px] text-slate-500 uppercase font-bold">${k}</p>
+                                    <p class="text-sm font-bold truncate">${v}</p>
+                                </div>
+                            `).join('')}
+                        </div>
+                        <button onclick="openModal('configure')" class="w-full flex items-center justify-between group/btn bg-white/5 hover:bg-amber-500 hover:text-black p-4 rounded-xl font-bold uppercase text-xs transition duration-300">
+                            Enquire Now
+                            <i data-lucide="chevron-right" class="w-4 h-4 transition transform group-hover/btn:translate-x-1"></i>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+            lucide.createIcons();
+        }
+
+        function setCategory(cat) {
+            currentCategory = cat;
+            renderFilters();
+            renderCars();
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        function openModal(type) {
+            const overlay = document.getElementById('modal-overlay');
+            const content = document.getElementById('modal-content');
+            document.body.classList.add('modal-open');
+            overlay.classList.remove('hidden');
+
+            if (type === 'video') {
+                content.innerHTML = `
+                    <div class="aspect-video bg-black flex items-center justify-center relative">
+                        <img src="${cars[0].image}" class="absolute inset-0 w-full h-full object-cover opacity-40 grayscale">
+                        <div class="relative text-center p-8">
+                            <div class="w-20 h-20 bg-amber-500 text-black rounded-full flex items-center justify-center mx-auto mb-6 animate-pulse">
+                                <i data-lucide="play" class="w-10 h-10 fill-current ml-1"></i>
+                            </div>
+                            <h2 class="text-3xl font-black italic uppercase tracking-tighter">The Zenith Film</h2>
+                            <p class="text-slate-400 mt-2">Connecting to secure stream...</p>
+                        </div>
+                        <button onclick="closeModal()" class="absolute top-6 right-6 p-2 bg-white/10 rounded-full hover:bg-white/20 transition"><i data-lucide="x"></i></button>
+                    </div>
+                `;
+            } else {
+                content.innerHTML = `
+                    <div class="p-8 md:p-12 animate-in fade-in duration-300">
+                        <button onclick="closeModal()" class="absolute top-6 right-6 p-2 bg-white/5 hover:bg-white/10 rounded-full transition"><i data-lucide="x"></i></button>
+                        <span class="text-amber-500 font-bold uppercase text-xs tracking-widest block mb-2">Configuration</span>
+                        <h2 class="text-4xl font-black italic uppercase tracking-tighter mb-8">Personalize Your Zenith</h2>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-10">
+                            <div class="space-y-4">
+                                <label class="text-sm font-bold uppercase text-slate-500 tracking-widest">Exterior Finish</label>
+                                <div class="flex gap-4">
+                                    <div class="w-12 h-12 rounded-full bg-slate-200 border-2 border-amber-500 cursor-pointer"></div>
+                                    <div class="w-12 h-12 rounded-full bg-slate-800 border-2 border-transparent hover:border-white/20 cursor-pointer"></div>
+                                    <div class="w-12 h-12 rounded-full bg-amber-900 border-2 border-transparent hover:border-white/20 cursor-pointer"></div>
+                                </div>
+                            </div>
+                            <div class="space-y-4">
+                                <label class="text-sm font-bold uppercase text-slate-500 tracking-widest">Interior Mood</label>
+                                <select class="w-full bg-white/5 border border-white/10 rounded-xl p-4 text-sm focus:outline-none focus:border-amber-500">
+                                    <option>Carbon Stealth Black</option>
+                                    <option>Heritage Tan Leather</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="bg-white/5 p-6 rounded-2xl border border-white/5 mb-8 flex justify-between items-center text-xl font-black">
+                            <span>Total Investment</span>
+                            <span class="text-amber-500">${formatPrice(320000000)}</span>
+                        </div>
+                        <button onclick="submitRequest()" class="w-full bg-amber-600 hover:bg-amber-500 text-black py-4 rounded-xl font-black uppercase text-sm tracking-widest transition">Request Consultation</button>
+                    </div>
+                `;
+            }
+            lucide.createIcons();
+        }
+
+        function submitRequest() {
+            const content = document.getElementById('modal-content');
+            content.innerHTML = `
+                <div class="text-center py-12 p-8 animate-in zoom-in-95 duration-500">
+                    <div class="w-20 h-20 bg-emerald-500/20 text-emerald-500 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i data-lucide="check-circle-2" class="w-12 h-12"></i>
+                    </div>
+                    <h2 class="text-3xl font-black italic uppercase tracking-tighter mb-4">Request Received</h2>
+                    <p class="text-slate-400 max-w-sm mx-auto mb-8">An Apex Concierge Specialist will reach out to you within 24 hours.</p>
+                    <button onclick="closeModal()" class="bg-white/5 hover:bg-white/10 px-8 py-3 rounded-xl text-xs font-bold uppercase tracking-widest transition">Close Window</button>
+                </div>
+            `;
+            lucide.createIcons();
+        }
+
+        function closeModal() {
+            document.getElementById('modal-overlay').classList.add('hidden');
+            document.body.classList.remove('modal-open');
+        }
+
+        // Init
+        window.onload = () => {
+            renderFilters();
+            renderCars();
+            lucide.createIcons();
+        };
+
+        // Close on Esc
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeModal();
+        });
+    </script>
+</body>
+</html>
